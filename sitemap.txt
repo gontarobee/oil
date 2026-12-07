@@ -1,4 +1,5 @@
 https://gontarobee.github.io/oil/
+https://gontarobee.github.io/oil/llms.txt
 https://gontarobee.github.io/oil/privacy-policy.html
 https://gontarobee.github.io/oil/guide/
 https://gontarobee.github.io/oil/guide/oil-reserve-basics.html

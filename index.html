@@ -4,18 +4,76 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>日本の石油備蓄・輸入状況とシナリオ試算</title>
-<meta name="description" content="日本の石油備蓄、原油輸入の実績と政府見通しを一次情報に基づいて整理。完全輸入停止などが今日から起きた場合の備蓄枯渇日も比較できる非公式の可視化ツールです。">
+<meta name="description" content="公表ベースの石油備蓄203日分（2026年12月7日速報・12月4日時点）と10月原油輸入104.4%などを整理。完全輸入停止などの仮定で枯渇日を比較する非公式ツール（政府公式ではありません）。">
 <link rel="canonical" href="https://gontarobee.github.io/oil/">
+<link rel="alternate" type="text/plain" href="https://gontarobee.github.io/oil/llms.txt" title="LLM向けサイト概要（llms.txt）">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gontarobee.github.io/oil/">
 <meta property="og:title" content="日本の石油備蓄・輸入状況とシナリオ試算">
-<meta property="og:description" content="最新の備蓄、原油輸入の実績・見通しと、仮想条件での備蓄枯渇日を分けて確認できます。">
+<meta property="og:description" content="備蓄203日分・10月輸入104.4%など公表値と、仮想シナリオでの試算を分けて確認。非公式サイト。">
 <meta property="og:site_name" content="日本石油備蓄枯渇カウンター">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="日本の石油備蓄・輸入状況とシナリオ試算">
-<meta name="twitter:description" content="最新の備蓄と原油輸入状況を確認し、仮想条件での枯渇日を比較できます。">
+<meta name="twitter:description" content="備蓄203日分と原油輸入の公表実績を確認し、仮想条件での枯渇日を比較（非公式）。">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://gontarobee.github.io/oil/#website",
+      "url": "https://gontarobee.github.io/oil/",
+      "name": "日本石油備蓄枯渇カウンター",
+      "description": "日本の石油備蓄・原油輸入の公表値を整理し、仮想シナリオで備蓄枯渇日を比較する非公式の可視化サイト。",
+      "inLanguage": "ja",
+      "publisher": { "@id": "https://gontarobee.github.io/oil/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://gontarobee.github.io/oil/#organization",
+      "name": "日本石油備蓄枯渇カウンター（非公式）",
+      "url": "https://gontarobee.github.io/oil/",
+      "disambiguatingDescription": "資源エネルギー庁・経済産業省の政府公式サイトではありません。"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://gontarobee.github.io/oil/#webpage",
+      "url": "https://gontarobee.github.io/oil/",
+      "name": "日本の石油備蓄・輸入状況とシナリオ試算",
+      "description": "公表の備蓄速報・月次輸入実績・燃料油補助を表示し、輸入停止など仮定下の枯渇日を線形試算で比較します。",
+      "dateModified": "2026-12-08",
+      "inLanguage": "ja",
+      "isPartOf": { "@id": "https://gontarobee.github.io/oil/#website" },
+      "about": {
+        "@type": "Thing",
+        "name": "日本の石油備蓄（公表速報）",
+        "description": "令和8年12月7日公表・データ時点12月4日・合計203日分（国家101・民間97・産油国共同5）。一次情報は資源エネルギー庁 oil_daily.pdf。"
+      },
+      "mainEntity": { "@id": "https://gontarobee.github.io/oil/#webapp" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://gontarobee.github.io/oil/#webapp",
+      "name": "日本石油備蓄枯渇カウンター",
+      "url": "https://gontarobee.github.io/oil/",
+      "applicationCategory": "EducationalApplication",
+      "operatingSystem": "Any",
+      "browserRequirements": "Requires JavaScript",
+      "isAccessibleForFree": true,
+      "inLanguage": "ja",
+      "description": "備蓄日数とシナリオ仮定から枯渇日を比較する簡易試算。予測保証ではなく、政府公式でもない。",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "JPY" },
+      "isBasedOn": [
+        "https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/pdf-oil-res/oil_daily.pdf",
+        "https://www.meti.go.jp/statistics/tyo/sekiyuso/result.html"
+      ]
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <div class="stars"></div>
@@ -25,7 +83,7 @@
 <div class="container">
   <!-- Narration -->
   <div class="narration">
-    <div class="era">2026年12月8日現在</div>
+    <div class="era"><time datetime="2026-12-08">2026年12月8日</time>現在</div>
     <h1>日本の石油備蓄と輸入状況</h1>
     <p>
       10月の原油輸入実績は前年同月比104.4%。12月3日から燃料油補助の支給単価は<br>

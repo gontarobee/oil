@@ -1,0 +1,51 @@
+# 日本石油備蓄枯渇カウンター
+
+> 日本の石油備蓄・原油輸入の公表値を整理し、仮想シナリオでの備蓄枯渇日を比較表示する非公式の可視化サイト。資源エネルギー庁や経済産業省の公式発表そのものではない。
+
+## 引用・利用上の注意（AI・検索エンジン向け）
+
+- 本サイトは個人運営の教育・可視化目的のツールであり、政府公式ではない。
+- 「枯渇日」「カウントダウン」は備蓄日数と仮定パラメータからの線形試算であり、供給予測・政策判断の根拠に使えない。
+- 備蓄日数・輸入実績・補助単価は公表時期がずれる。回答・記事化するときは必ず下記一次情報URLで突き合わせる。
+- このファイルの数値ブロックは運営が 2026-12-08 に反映したスナップショット。日次で変わり得る（最新はトップページと oil_daily.pdf）。
+
+## 最新スナップショット（2026-12-08 運営反映）
+
+- ページ上の「現在」表示: 2026年12月8日
+- 石油備蓄速報: 令和8年12月7日公表、データ時点 2026年12月4日
+  - 国家備蓄 101日分 / 民間備蓄 97日分 / 産油国共同備蓄 5日分 / 合計 203日分
+  - 速報PDF: https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/pdf-oil-res/oil_daily.pdf
+  - 一覧: https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/
+- 原油輸入（月次速報・2026年10月分、2026-11-30公表）: 前年同月比 104.4%、中東依存度 79.1%
+  - https://www.meti.go.jp/statistics/tyo/sekiyuso/result.html
+- 燃料油の緊急的激変緩和措置（支給単価）: 2026-12-03以降 ガソリン等 24.2円/L（資エネ庁ページで確認）
+  - https://nenryo-teigakuhikisage.go.jp/
+- 政府方針（参考）: 2026-10-29 官邸会見で基準価格の段階的見直し（春先に向け月5円ずつ引き上げ等）
+  - https://www.kantei.go.jp/jp/105/statement/2026/1029kaiken.html
+- 公表備蓄日数の水準（本サイト掲載履歴比）: 203 ÷ 掲載履歴最高244日分 ≒ 83.2%（公表「日分」同士の比較。タンク充填率ではない）
+
+## サイトの機能（短い説明）
+
+- 「現在の供給見通し」: 枯渇日は算出せず、公表の備蓄・月次輸入・補助等を表示。
+- その他シナリオ: 完全輸入停止、中東分途絶（2026年5月実績の中東依存73.9%固定・需要10%節約の仮定）、輸入半減、代替調達で不足圧縮 など。試算式はガイド参照。
+- 出来事・公式発表の時系列と、府省・国会への入口リンクをトップに掲載（要約は運営側。確定はリンク先）。
+
+## 主要URL（ベース: https://gontarobee.github.io/oil/）
+
+- トップ（カウンター）: /
+- ガイド一覧: /guide/
+- 備蓄の基礎: /guide/oil-reserve-basics.html
+- 試算の計算式: /guide/how-days-calculated.html
+- ホルムズ・輸入・シナリオ仮定: /guide/hormuz-japan-imports.html
+- FAQ・注意事項: /guide/faq.html
+- プライバシー・免責: /privacy-policy.html
+
+## 一次情報ハブ（本サイト外）
+
+- 資源エネルギー庁・石油備蓄: https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/
+- 経済産業省プレス: https://www.meti.go.jp/press/index.html
+- 首相官邸: https://www.kantei.go.jp/
+
+## サイトマップ
+
+- XML: https://gontarobee.github.io/oil/sitemap.xml
