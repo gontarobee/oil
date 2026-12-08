@@ -1,5 +1,6 @@
 # GitHub Pages へ静的ファイル（HTML/CSS/JS）を公開する
-# Settings → Pages の Source を「GitHub Actions」にしてください。
+# 公開元は GitHub Actions（Settings → Pages → Build and deployment）。
+# main 直公開（legacy）にすると .cursor 等も配信されるため、_pages へ必要ファイルだけ集める。
 name: Deploy GitHub Pages
 
 on:
