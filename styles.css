@@ -330,6 +330,12 @@ body {
   align-items: center;
   margin: 16px 0;
 }
+.countdown-display[hidden],
+.supply-dashboard[hidden],
+#scenarioGaugeSection[hidden],
+#countdownSection[hidden] {
+  display: none !important;
+}
 .countdown-days-row {
   display: flex;
   align-items: baseline;
@@ -712,6 +718,40 @@ body {
   background: rgba(0, 0, 0, 0.35);
   border-radius: 12px;
   border: 1px solid rgba(255, 140, 0, 0.22);
+}
+.scenario-result-layout--supply {
+  text-align: left;
+  max-width: 36em;
+  margin: 0 auto;
+}
+.supply-result-head {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  background: rgba(46, 204, 64, 0.12);
+  border: 1px solid rgba(93, 211, 158, 0.35);
+  color: var(--green);
+  font-size: 1rem;
+  font-weight: 700;
+  text-align: center;
+}
+.supply-result-trend {
+  margin: 14px 0 0;
+  color: var(--amber);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+.supply-result-compare {
+  margin: 12px 0 0;
+  color: #8890a8;
+  font-size: 0.86rem;
+  line-height: 1.65;
+}
+.scenario-result-footnote {
+  margin: 14px 0 0;
+  color: #7a8498;
+  font-size: 0.8rem;
+  line-height: 1.65;
 }
 .scenario-result-empty {
   margin: 0;

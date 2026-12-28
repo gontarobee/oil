@@ -127,8 +127,10 @@ function getReserveTrendSummary(windowDays = 14) {
 
 function syncScenarioGaugeVisibility() {
   const gaugeSection = $('scenarioGaugeSection');
-  if (!gaugeSection) return;
-  gaugeSection.hidden = currentScenario === 'current';
+  if (gaugeSection) gaugeSection.hidden = currentScenario === 'current';
+
+  const countdownSection = $('countdownSection');
+  if (countdownSection) countdownSection.hidden = currentScenario === 'current';
 }
 
 function renderSupplyDashboard() {
@@ -179,10 +181,8 @@ function updateCountdown() {
   const now = new Date();
 
   if (!date || !isFinite(date.getTime())) {
-    if (countdownViewMode !== 'supply') {
-      renderSupplyDashboard();
-      countdownViewMode = 'supply';
-    }
+    countdownViewMode = 'supply';
+    syncScenarioGaugeVisibility();
     return;
   }
 
@@ -251,13 +251,21 @@ function updateResultText() {
   const { date, remaining } = calcDepletion();
   const el = $('scenarioResult');
   if (!date || !isFinite(date.getTime())) {
+    const trend = getReserveTrendSummary();
+    const asOfNote = trend.latest
+      ? `（最新データ時点 ${formatMdJa(trend.latest.asOf)}）`
+      : '';
     el.innerHTML = `
-      <div class="scenario-result-layout">
+      <div class="scenario-result-layout scenario-result-layout--supply">
+        <p class="supply-result-head">枯渇のカウントダウンはありません</p>
         <p class="scenario-tagline">${escapeHtml(sc.explain)}</p>
-        <p class="scenario-result-empty">11月の105.3%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
+        <p class="scenario-result-empty">数字の一覧は<strong>上の「いま公表されている主な数字」</strong>のカードを見てください。ここでは試算はしません。</p>
+        <p class="supply-result-trend">${escapeHtml(`${trend.text}${asOfNote}`)}</p>
+        <p class="supply-result-compare">参考：<button type="button" class="supply-compare-link" id="supplyCompareBtnInline">今日から完全輸入停止</button>を選ぶと、同じ${RESERVE_DAYS}日分から枯渇までの試算を表示します。</p>
+        <p class="scenario-result-footnote">11月の105.3%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
       </div>
     `;
-    return;
+  return;
   }
   const remainDays = Math.floor(remaining);
   const now = new Date();
@@ -314,16 +322,16 @@ function setScenario(type, btnEl) {
   updateResultText();
 }
 
-const supplyDashboardEl = $('supplyDashboard');
-if (supplyDashboardEl) {
-  supplyDashboardEl.addEventListener('click', (e) => {
-    const btn = e.target.closest('#supplyCompareBtn');
-    if (!btn) return;
-    const fullBtn = document.querySelector('.scenario-btn[onclick*="full"]');
-    setScenario('full', fullBtn);
-    $('countdownSection').scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-}
+document.addEventListener('click', (e) => {
+  const btn = e.target.closest('#supplyCompareBtn, #supplyCompareBtnInline');
+  if (!btn) return;
+  const fullBtn = document.querySelector('.scenario-btn[onclick*="full"]');
+  setScenario('full', fullBtn);
+  const target = $('countdownSection');
+  if (target && !target.hidden) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+});
 
 syncScenarioGaugeVisibility();
 updateCountdown();
