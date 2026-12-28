@@ -1,21 +1,21 @@
 // 備蓄日数: 毎日 https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/
 // の「石油備蓄の状況（推計値の速報）はこちら」PDFを見て RESERVE_DAYS 等を更新（README参照）
-const RESERVE_DAYS = 203;
+const RESERVE_DAYS = 211;
 const SCENARIO_BASE_DAYS = RESERVE_DAYS;
 // 仮想シナリオは「ページを開いた時点から起きた場合」として試算する。
 const SIMULATION_START = new Date();
 
 /** 「現在の供給見通し」ダッシュボード表示（index.html の現状カードと揃える） */
 const CURRENT_SUPPLY = {
-  asOfLabel: '12月4日',
-  national: 101,
-  private: 97,
-  joint: 5,
-  importYoY: 104.4,
-  importMonthLabel: '10月',
-  subsidyPerL: 24.2,
-  subsidySince: '12/3〜',
-  publishedLevelPct: 83.2,
+  asOfLabel: '12月25日',
+  national: 102,
+  private: 100,
+  joint: 9,
+  importYoY: 105.3,
+  importMonthLabel: '11月',
+  subsidyPerL: 17.2,
+  subsidySince: '12/24〜',
+  publishedLevelPct: 86.5,
   maxHistorical: 244,
 };
 
@@ -27,7 +27,7 @@ const SCENARIOS = {
     saving: 0,
     label: '現在の供給見通し',
     explain:
-      '10月の原油輸入は前年同月比104.4%（11月30日公表の月次速報）。現在の供給見通しでは、備蓄だけを継続的に取り崩す前提を置けないため、枯渇日は算出しません。'
+      '11月の原油輸入は前年同月比105.3%（12月28日公表の月次速報）。現在の供給見通しでは、備蓄だけを継続的に取り崩す前提を置けないため、枯渇日は算出しません。'
   },
   full: {
     importLoss: 1.0,
@@ -259,7 +259,7 @@ function updateResultText() {
     el.innerHTML = `
       <div class="scenario-result-layout">
         <p class="scenario-tagline">${escapeHtml(sc.explain)}</p>
-        <p class="scenario-result-empty">10月の104.4%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
+        <p class="scenario-result-empty">11月の105.3%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
       </div>
     `;
     return;

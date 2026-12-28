@@ -4,19 +4,19 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>日本の石油備蓄・輸入状況とシナリオ試算</title>
-<meta name="description" content="公表ベースの石油備蓄203日分（2026年12月7日速報・12月4日時点）と10月原油輸入104.4%などを整理。完全輸入停止などの仮定で枯渇日を比較する非公式ツール（政府公式ではありません）。">
+<meta name="description" content="公表ベースの石油備蓄211日分（2026年12月28日速報・12月25日時点）と11月原油輸入105.3%などを整理。完全輸入停止などの仮定で枯渇日を比較する非公式ツール（政府公式ではありません）。">
 <link rel="canonical" href="https://gontarobee.github.io/oil/">
 <link rel="alternate" type="text/plain" href="https://gontarobee.github.io/oil/llms.txt" title="LLM向けサイト概要（llms.txt）">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://gontarobee.github.io/oil/">
 <meta property="og:title" content="日本の石油備蓄・輸入状況とシナリオ試算">
-<meta property="og:description" content="備蓄203日分・10月輸入104.4%など公表値と、仮想シナリオでの試算を分けて確認。非公式サイト。">
+<meta property="og:description" content="備蓄211日分・11月輸入105.3%など公表値と、仮想シナリオでの試算を分けて確認。非公式サイト。">
 <meta property="og:site_name" content="日本石油備蓄枯渇カウンター">
 <meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="日本の石油備蓄・輸入状況とシナリオ試算">
-<meta name="twitter:description" content="備蓄203日分と原油輸入の公表実績を確認し、仮想条件での枯渇日を比較（非公式）。">
+<meta name="twitter:description" content="備蓄211日分と原油輸入の公表実績を確認し、仮想条件での枯渇日を比較（非公式）。">
 <link rel="stylesheet" href="styles.css">
 <script type="application/ld+json">
 {
@@ -44,13 +44,13 @@
       "url": "https://gontarobee.github.io/oil/",
       "name": "日本の石油備蓄・輸入状況とシナリオ試算",
       "description": "公表の備蓄速報・月次輸入実績・燃料油補助を表示し、輸入停止など仮定下の枯渇日を線形試算で比較します。",
-      "dateModified": "2026-12-08",
+      "dateModified": "2026-12-28",
       "inLanguage": "ja",
       "isPartOf": { "@id": "https://gontarobee.github.io/oil/#website" },
       "about": {
         "@type": "Thing",
         "name": "日本の石油備蓄（公表速報）",
-        "description": "令和8年12月7日公表・データ時点12月4日・合計203日分（国家101・民間97・産油国共同5）。一次情報は資源エネルギー庁 oil_daily.pdf。"
+        "description": "令和8年12月28日公表・データ時点12月25日・合計211日分（国家102・民間100・産油国共同9）。一次情報は資源エネルギー庁 oil_daily.pdf。"
       },
       "mainEntity": { "@id": "https://gontarobee.github.io/oil/#webapp" }
     },
@@ -83,11 +83,11 @@
 <div class="container">
   <!-- Narration -->
   <div class="narration">
-    <div class="era"><time datetime="2026-12-08">2026年12月8日</time>現在</div>
+    <div class="era"><time datetime="2026-12-28">2026年12月28日</time>現在</div>
     <h1>日本の石油備蓄と輸入状況</h1>
     <p>
-      10月の原油輸入実績は前年同月比104.4%。12月3日から燃料油補助の支給単価は<br>
-      <strong>24.2円/L</strong>に、10月末の政府説明では<strong>基準価格の段階的見直し</strong>が示されています。<br>
+      11月の原油輸入実績は前年同月比105.3%。12月24日から燃料油補助の支給単価は<br>
+      <strong>17.2円/L</strong>に、資エネ庁の公表では<strong>基準価格の段階的引上げ</strong>が継続しています。<br>
       現在の状況と、万一の仮想シナリオを分けて確認できます。
     </p>
   </div>
@@ -100,41 +100,41 @@
     </div>
     <div class="data-grid">
       <div class="data-card">
-        <div class="card-kicker">備蓄速報・12月4日時点</div>
-        <div class="card-value">203<span class="card-unit">日分</span></div>
-        <div class="card-label">国家101・民間97・産油国共同5</div>
+        <div class="card-kicker">備蓄速報・12月25日時点</div>
+        <div class="card-value">211<span class="card-unit">日分</span></div>
+        <div class="card-label">国家102・民間100・産油国共同9</div>
       </div>
       <div class="data-card">
-        <div class="card-kicker card-kicker--actual">月次速報・10月実績</div>
-        <div class="card-value">104.4<span class="card-unit">%</span></div>
+        <div class="card-kicker card-kicker--actual">月次速報・11月実績</div>
+        <div class="card-value">105.3<span class="card-unit">%</span></div>
         <div class="card-label">原油輸入量の前年同月比</div>
       </div>
       <div class="data-card data-card--forecast">
-        <div class="card-kicker card-kicker--forecast">燃料油補助・12月3日から</div>
-        <div class="card-value">24.2<span class="card-unit">円/L</span></div>
+        <div class="card-kicker card-kicker--forecast">燃料油補助・12月24日から</div>
+        <div class="card-value">17.2<span class="card-unit">円/L</span></div>
         <div class="card-label">ガソリン等の支給単価（資エネ庁公表）</div>
       </div>
       <div class="data-card">
-        <div class="card-kicker">政府方針・10月29日公表</div>
-        <div class="card-value card-value--text">段階見直し</div>
-        <div class="card-label">春先に向け基準価格を月5円ずつ引き上げ</div>
+        <div class="card-kicker">補助制度・11月公表資料</div>
+        <div class="card-value card-value--text">段階引上げ</div>
+        <div class="card-label">基準価格の段階的見直し（要請資料等）</div>
       </div>
     </div>
     <p class="status-sources">
-      「104.4%」は<a href="https://www.meti.go.jp/statistics/tyo/sekiyuso/result.html" target="_blank" rel="noopener noreferrer">経済産業省の10月石油統計速報</a>（11月30日公表）による実績。
-      「24.2円/L」は<a href="https://nenryo-teigakuhikisage.go.jp/" target="_blank" rel="noopener noreferrer">資エネ庁の緊急的激変緩和措置ページ</a>、「段階見直し」は<a href="https://www.kantei.go.jp/jp/105/statement/2026/1029kaiken.html" target="_blank" rel="noopener noreferrer">10月29日の会見</a>です。
+      「105.3%」は<a href="https://www.meti.go.jp/statistics/tyo/sekiyuso/result.html" target="_blank" rel="noopener noreferrer">経済産業省の11月石油統計速報</a>（12月28日公表）による実績。
+      「17.2円/L」および「段階引上げ」は<a href="https://nenryo-teigakuhikisage.go.jp/" target="_blank" rel="noopener noreferrer">資エネ庁の緊急的激変緩和措置ページ</a>（12月24日以降の単価・11月の要請資料等）です。
     </p>
     <div class="published-level" aria-label="掲載履歴の最高値に対する現在の公表備蓄日数">
       <div class="gauge-title">公表備蓄日数の水準</div>
       <div class="gauge-bar-wrapper">
-        <div class="gauge-bar published-level-bar" style="width:83.2%"></div>
-        <div class="gauge-percent">83.2%</div>
+        <div class="gauge-bar published-level-bar" style="width:86.5%"></div>
+        <div class="gauge-percent">86.5%</div>
       </div>
       <div class="gauge-labels">
         <span>0日分</span>
         <span>掲載履歴の最高値 244日分（3月18日時点）</span>
       </div>
-      <p class="published-level-note">現在の203日分を、掲載している日次履歴の最高値244日分と比較した値です。物理的なタンク充填率ではなく、公表された「日分」同士の比較です。</p>
+      <p class="published-level-note">現在の211日分を、掲載している日次履歴の最高値244日分と比較した値です。物理的なタンク充填率ではなく、公表された「日分」同士の比較です。</p>
     </div>
   </section>
 
@@ -146,7 +146,7 @@
     <div class="scenario-buttons">
       <button class="scenario-btn active" onclick="setScenario('current', this)">
         <span class="btn-title">現在の供給見通し</span>
-        <span class="btn-desc">10月の原油輸入は前年同月比104.4%。<br>公表データの供給状況を表示します。</span>
+        <span class="btn-desc">11月の原油輸入は前年同月比105.3%。<br>公表データの供給状況を表示します。</span>
       </button>
       <button class="scenario-btn" onclick="setScenario('full', this)">
         <span class="btn-title">今日から完全輸入停止</span>
@@ -191,10 +191,10 @@
       <div class="supply-dashboard-hero">
         <span class="supply-status-badge">供給継続中</span>
         <div class="supply-hero-value">
-          <span class="countdown-number days supply-days-num" id="supplyDaysNum">203</span>
+          <span class="countdown-number days supply-days-num" id="supplyDaysNum">211</span>
           <span class="supply-hero-unit">日分</span>
         </div>
-        <p class="supply-hero-caption" id="supplyHeroCaption">公表備蓄（12月4日時点）</p>
+        <p class="supply-hero-caption" id="supplyHeroCaption">公表備蓄（12月25日時点）</p>
       </div>
       <div class="supply-chip-row" id="supplyChipRow" aria-label="現在の供給指標"></div>
       <p class="supply-trend" id="supplyTrend"></p>
@@ -202,23 +202,23 @@
     </div>
     <div class="depletion-date" id="depletionDate"></div>
     <p class="countdown-note" id="countdownNote">
-      ※ これは実際の枯渇予測ではありません。最新公表の203日分を出発点に、選択した仮定が<strong>ページを開いた時点から始まる</strong>として線形計算します。実際の輸入、需要、製油所稼働、追加政策は織り込んでいません。
+      ※ これは実際の枯渇予測ではありません。最新公表の211日分を出発点に、選択した仮定が<strong>ページを開いた時点から始まる</strong>として線形計算します。実際の輸入、需要、製油所稼働、追加政策は織り込んでいません。
     </p>
   </div>
 
   <!-- Oil gauge -->
   <div class="gauge-section">
     <div class="gauge-container">
-      <div class="gauge-title">シナリオ残存率（試算開始時の203日分＝100%）</div>
+      <div class="gauge-title">シナリオ残存率（試算開始時の211日分＝100%）</div>
       <div class="gauge-bar-wrapper">
         <div class="gauge-bar" id="gaugeBar" style="width:100%"></div>
         <div class="gauge-percent" id="gaugePercent">--%</div>
       </div>
       <div class="gauge-labels">
         <span>0日分</span>
-        <span>試算開始 203日分（100%）</span>
+        <span>試算開始 211日分（100%）</span>
       </div>
-      <p class="scenario-gauge-note">上の83.2%とは別の指標です。選択した仮定の開始時点を100%として、その後の試算上の減少だけを表示します。</p>
+      <p class="scenario-gauge-note">上の86.5%とは別の指標です。選択した仮定の開始時点を100%として、その後の試算上の減少だけを表示します。</p>
     </div>
   </div>
 
@@ -274,9 +274,9 @@
   <!-- Source -->
   <div class="source">
     <strong>主なデータ出典</strong><br>
-    資源エネルギー庁「石油備蓄の現況」令和8年12月7日公表（12月4日時点）<br>
-    国家備蓄101日分 / 民間備蓄97日分 / 産油国共同備蓄5日分 ＝ 合計 <strong>203日分</strong><br>
-    <p class="source-note">※ 上記は公表PDFの<strong>データ時点</strong>における値です。仮想シナリオは、この203日分を出発点に、ページを開いた時点から選択条件が始まるものとして比較します。</p>
+    資源エネルギー庁「石油備蓄の現況」令和8年12月28日公表（12月25日時点）<br>
+    国家備蓄102日分 / 民間備蓄100日分 / 産油国共同備蓄9日分 ＝ 合計 <strong>211日分</strong><br>
+    <p class="source-note">※ 上記は公表PDFの<strong>データ時点</strong>における値です。仮想シナリオは、この211日分を出発点に、ページを開いた時点から選択条件が始まるものとして比較します。</p>
     <a href="https://www.enecho.meti.go.jp/statistics/petroleum_and_lpgas/pl001/" target="_blank" rel="noopener noreferrer">
       石油備蓄の現況（一覧ページ）
     </a>

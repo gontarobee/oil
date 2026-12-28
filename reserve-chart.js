@@ -270,6 +270,23 @@ const RESERVE_HISTORY = [
   { published: '2026-12-05', asOf: '2026-12-02', national: 101, private: 95, joint: 5, total: 201 },
   { published: '2026-12-06', asOf: '2026-12-03', national: 101, private: 96, joint: 5, total: 202 },
   { published: '2026-12-07', asOf: '2026-12-04', national: 101, private: 97, joint: 5, total: 203 },
+  { published: '2026-12-10', asOf: '2026-12-07', national: 101, private: 97, joint: 5, total: 203 },
+  { published: '2026-12-11', asOf: '2026-12-08', national: 101, private: 96, joint: 5, total: 201 },
+  { published: '2026-12-12', asOf: '2026-12-09', national: 101, private: 95, joint: 6, total: 202 },
+  { published: '2026-12-13', asOf: '2026-12-10', national: 101, private: 95, joint: 6, total: 201 },
+  { published: '2026-12-14', asOf: '2026-12-11', national: 101, private: 95, joint: 6, total: 202 },
+  { published: '2026-12-15', asOf: '2026-12-12', national: 101, private: 100, joint: 7, total: 208 },
+  { published: '2026-12-16', asOf: '2026-12-13', national: 102, private: 98, joint: 8, total: 208 },
+  { published: '2026-12-17', asOf: '2026-12-14', national: 102, private: 99, joint: 8, total: 209 },
+  { published: '2026-12-18', asOf: '2026-12-15', national: 102, private: 100, joint: 8, total: 211 },
+  { published: '2026-12-20', asOf: '2026-12-17', national: 102, private: 99, joint: 8, total: 209 },
+  { published: '2026-12-21', asOf: '2026-12-18', national: 102, private: 98, joint: 8, total: 208 },
+  { published: '2026-12-22', asOf: '2026-12-19', national: 102, private: 101, joint: 8, total: 212 },
+  { published: '2026-12-23', asOf: '2026-12-20', national: 102, private: 100, joint: 8, total: 210 },
+  { published: '2026-12-25', asOf: '2026-12-22', national: 102, private: 100, joint: 8, total: 210 },
+  { published: '2026-12-26', asOf: '2026-12-23', national: 102, private: 101, joint: 9, total: 212 },
+  { published: '2026-12-27', asOf: '2026-12-24', national: 102, private: 100, joint: 9, total: 212 },
+  { published: '2026-12-28', asOf: '2026-12-25', national: 102, private: 100, joint: 9, total: 211 },
 ];
 
 function formatMd(iso) {
