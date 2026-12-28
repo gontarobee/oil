@@ -104,7 +104,15 @@ function formatMdJa(iso) {
 function getReserveTrendSummary(windowDays = 14) {
   const hist = window.RESERVE_HISTORY;
   if (!hist || hist.length < 2) {
-    return { text: '履歴データを読み込み中…', delta: null, latest: null };
+    return {
+      text: '履歴データを読み込み中…',
+      delta: null,
+      deltaShort: '—',
+      min: null,
+      max: null,
+      windowLen: null,
+      latest: null,
+    };
   }
   const tail = hist.slice(-windowDays);
   const totals = tail.map((r) => r.total);
@@ -121,8 +129,62 @@ function getReserveTrendSummary(windowDays = 14) {
   return {
     text: `直近${tail.length}公表日は${rangeText}（1週間前比 ${deltaText}）`,
     delta,
+    deltaShort: delta === 0 ? '±0' : delta > 0 ? `+${delta}` : String(delta),
+    min,
+    max,
+    windowLen: tail.length,
     latest,
   };
+}
+
+function renderCurrentSupplyMetrics() {
+  const s = CURRENT_SUPPLY;
+  const trend = getReserveTrendSummary();
+  const deltaVal =
+    trend.delta === null ? '—' : trend.deltaShort;
+  const rangeVal =
+    trend.min == null
+      ? '—'
+      : trend.min === trend.max
+        ? `${trend.min}`
+        : `${trend.min}〜${trend.max}`;
+  return `
+    <div class="scenario-result-layout scenario-result-layout--supply">
+      <div class="scenario-metric-grid scenario-metric-grid--supply" aria-label="公表の主な数字">
+        <div class="scenario-metric-card scenario-metric-card--focus scenario-metric-card--published">
+          <span class="scenario-metric-label">備蓄速報</span>
+          <span class="scenario-metric-value">${RESERVE_DAYS}<span class="scenario-metric-unit">日分</span></span>
+          <span class="scenario-metric-hint">国${s.national}・民${s.private}・産油${s.joint}</span>
+          <span class="scenario-metric-hint">${escapeHtml(s.asOfLabel)}時点</span>
+        </div>
+        <div class="scenario-metric-card scenario-metric-card--published">
+          <span class="scenario-metric-label">${escapeHtml(s.importMonthLabel)}輸入</span>
+          <span class="scenario-metric-value">${s.importYoY}<span class="scenario-metric-unit">%</span></span>
+          <span class="scenario-metric-hint">前年同月比</span>
+        </div>
+        <div class="scenario-metric-card scenario-metric-card--published">
+          <span class="scenario-metric-label">燃料補助</span>
+          <span class="scenario-metric-value">${s.subsidyPerL}<span class="scenario-metric-unit">円/L</span></span>
+          <span class="scenario-metric-hint">${escapeHtml(s.subsidySince)}</span>
+        </div>
+        <div class="scenario-metric-card scenario-metric-card--published">
+          <span class="scenario-metric-label">掲載履歴比</span>
+          <span class="scenario-metric-value">${s.publishedLevelPct}<span class="scenario-metric-unit">%</span></span>
+          <span class="scenario-metric-hint">最高${s.maxHistorical}日分比</span>
+        </div>
+        <div class="scenario-metric-card scenario-metric-card--published">
+          <span class="scenario-metric-label">1週間前比</span>
+          <span class="scenario-metric-value">${escapeHtml(deltaVal)}<span class="scenario-metric-unit">日分</span></span>
+          <span class="scenario-metric-hint">速報ベース</span>
+        </div>
+        <div class="scenario-metric-card scenario-metric-card--published">
+          <span class="scenario-metric-label">直近${trend.windowLen || '—'}回</span>
+          <span class="scenario-metric-value scenario-metric-value--range">${escapeHtml(rangeVal)}<span class="scenario-metric-unit">日分</span></span>
+          <span class="scenario-metric-hint">レンジ</span>
+        </div>
+      </div>
+    </div>
+  `;
 }
 
 function syncScenarioGaugeVisibility() {
@@ -223,24 +285,8 @@ function updateResultText() {
   const { date, remaining } = calcDepletion();
   const el = $('scenarioResult');
   if (!date || !isFinite(date.getTime())) {
-    const trend = getReserveTrendSummary();
-    const asOfNote = trend.latest
-      ? `（最新データ時点 ${formatMdJa(trend.latest.asOf)}）`
-      : '';
-    el.innerHTML = `
-      <div class="scenario-result-layout scenario-result-layout--supply">
-        <p class="scenario-result-current-lead">
-          いま選んでいるのは<strong>「公表の数字を見る」</strong>だけのモードです（${RESERVE_DAYS}日分・${CURRENT_SUPPLY.importMonthLabel}輸入 ${CURRENT_SUPPLY.importYoY}% などは
-          <a href="#current-status">ページ上部のカード</a>）。
-        </p>
-        <p class="scenario-result-current-next">
-          「もし輸入が減ったらいつ備蓄が底をつくか」を比較したいときは、<strong>別のボタン</strong>（例：
-          <button type="button" class="supply-compare-link" id="supplyCompareBtnInline">今日から完全輸入停止</button>）を選んでください。試算のタイマーはそのときだけ下に出ます。
-        </p>
-        <p class="supply-result-trend">${escapeHtml(`備蓄の動き（速報ベース）：${trend.text}${asOfNote}`)}</p>
-      </div>
-    `;
-  return;
+    el.innerHTML = renderCurrentSupplyMetrics();
+    return;
   }
   const remainDays = Math.floor(remaining);
   const now = new Date();
