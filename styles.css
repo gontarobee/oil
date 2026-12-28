@@ -721,36 +721,30 @@ body {
 }
 .scenario-result-layout--supply {
   text-align: left;
-  max-width: 36em;
+  max-width: 40em;
   margin: 0 auto;
+  padding: 16px 18px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(93, 211, 158, 0.22);
+  line-height: 1.75;
+  font-size: 0.92rem;
+  color: #c5cdd8;
 }
-.supply-result-head {
-  margin: 0 0 12px;
-  padding: 10px 14px;
-  border-radius: 8px;
-  background: rgba(46, 204, 64, 0.12);
-  border: 1px solid rgba(93, 211, 158, 0.35);
-  color: var(--green);
-  font-size: 1rem;
-  font-weight: 700;
-  text-align: center;
+.scenario-result-current-lead {
+  margin: 0;
+}
+.scenario-result-current-lead a {
+  color: #9bd5ff;
+}
+.scenario-result-current-next {
+  margin: 12px 0 0;
+  color: #aab2c5;
 }
 .supply-result-trend {
   margin: 14px 0 0;
   color: var(--amber);
-  font-size: 0.9rem;
-  line-height: 1.65;
-}
-.supply-result-compare {
-  margin: 12px 0 0;
-  color: #8890a8;
-  font-size: 0.86rem;
-  line-height: 1.65;
-}
-.scenario-result-footnote {
-  margin: 14px 0 0;
-  color: #7a8498;
-  font-size: 0.8rem;
+  font-size: 0.88rem;
   line-height: 1.65;
 }
 .scenario-result-empty {

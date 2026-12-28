@@ -229,12 +229,15 @@ function updateResultText() {
       : '';
     el.innerHTML = `
       <div class="scenario-result-layout scenario-result-layout--supply">
-        <p class="supply-result-head">このモードでは枯渇タイマーは表示しません</p>
-        <p class="scenario-tagline">${escapeHtml(sc.explain)}</p>
-        <p class="scenario-result-empty">備蓄211日分・輸入実績・ガソリン補助などは、ページ上部の<strong>「いま公表されている主な数字」</strong>です。下に出てくる「〇〇日と 00:00:00」は<strong>別のボタン（輸入停止など）を選んだときだけ</strong>の試算です。</p>
-        <p class="supply-result-trend">${escapeHtml(`${trend.text}${asOfNote}`)}</p>
-        <p class="supply-result-compare">参考：<button type="button" class="supply-compare-link" id="supplyCompareBtnInline">今日から完全輸入停止</button>を選ぶと、同じ${RESERVE_DAYS}日分から枯渇までの試算を表示します。</p>
-        <p class="scenario-result-footnote">11月の105.3%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
+        <p class="scenario-result-current-lead">
+          いま選んでいるのは<strong>「公表の数字を見る」</strong>だけのモードです（${RESERVE_DAYS}日分・${CURRENT_SUPPLY.importMonthLabel}輸入 ${CURRENT_SUPPLY.importYoY}% などは
+          <a href="#current-status">ページ上部のカード</a>）。
+        </p>
+        <p class="scenario-result-current-next">
+          「もし輸入が減ったらいつ備蓄が底をつくか」を比較したいときは、<strong>別のボタン</strong>（例：
+          <button type="button" class="supply-compare-link" id="supplyCompareBtnInline">今日から完全輸入停止</button>）を選んでください。試算のタイマーはそのときだけ下に出ます。
+        </p>
+        <p class="supply-result-trend">${escapeHtml(`備蓄の動き（速報ベース）：${trend.text}${asOfNote}`)}</p>
       </div>
     `;
   return;
