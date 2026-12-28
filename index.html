@@ -18,6 +18,11 @@
 <meta name="twitter:title" content="日本の石油備蓄・輸入状況とシナリオ試算">
 <meta name="twitter:description" content="備蓄211日分と原油輸入の公表実績を確認し、仮想条件での枯渇日を比較（非公式）。">
 <link rel="stylesheet" href="styles.css">
+<style>
+  /* デフォルト＝供給見通し。JS前でも枯渇タイマーの枠だけ出さない */
+  #countdownSection { display: none !important; }
+  html.show-crisis-countdown #countdownSection { display: block !important; }
+</style>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -191,35 +196,27 @@
     <div class="scenario-result" id="scenarioResult"></div>
   </div>
 
-  <!-- Countdown / supply dashboard -->
-  <div class="countdown-section" id="countdownSection">
-    <div class="countdown-label" id="countdownLabel">
-      選択した仮定での<span class="highlight warning-pulse">備蓄枯渇</span>まで
-    </div>
-    <div class="countdown-display" id="countdownDisplay">
+  <!-- もしもの試算を選んだときだけ表示（供給見通しでは非表示） -->
+  <section class="countdown-section" id="countdownSection" aria-label="枯渇までの試算カウントダウン">
+    <h3 class="countdown-label" id="countdownLabel">
+      選択した仮定での<span class="highlight warning-pulse">備蓄枯渇</span>まで（試算）
+    </h3>
+    <div class="countdown-display" id="countdownDisplay" hidden>
       <div class="countdown-days-row">
-        <div class="countdown-number days" id="daysNum">---</div>
-        <div class="countdown-unit days-unit">日と</div>
+        <span class="countdown-number days" id="daysNum">0</span>
+        <span class="countdown-unit days-unit">日と</span>
       </div>
       <div class="countdown-time-row">
-        <div class="countdown-number time" id="hoursNum">--</div>
-        <div class="countdown-separator">:</div>
-        <div class="countdown-number time" id="minsNum">--</div>
-        <div class="countdown-separator">:</div>
-        <div class="countdown-number time" id="secsNum">--</div>
+        <span class="countdown-number time" id="hoursNum">00</span>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <span class="countdown-number time" id="minsNum">00</span>
+        <span class="countdown-separator" aria-hidden="true">:</span>
+        <span class="countdown-number time" id="secsNum">00</span>
       </div>
     </div>
-    <div class="supply-dashboard" id="supplyDashboard" hidden>
-      <p class="supply-panel-lead">公表どおり輸入が続く前提では、備蓄だけを削り続ける試算は置けません。<strong>枯渇のカウントダウンは出しません。</strong></p>
-      <p class="supply-panel-ref"><a href="#current-status">↑ 公表の数字は上のカード</a>を参照してください。</p>
-      <p class="supply-trend" id="supplyTrend"></p>
-      <p class="supply-compare" id="supplyCompare"></p>
-    </div>
-    <div class="depletion-date" id="depletionDate"></div>
-    <p class="countdown-note" id="countdownNote">
-      ※ これは実際の枯渇予測ではありません。最新公表の211日分を出発点に、選択した仮定が<strong>ページを開いた時点から始まる</strong>として線形計算します。実際の輸入、需要、製油所稼働、追加政策は織り込んでいません。
-    </p>
-  </div>
+    <p class="depletion-date" id="depletionDate"></p>
+    <p class="countdown-note" id="countdownNote"></p>
+  </section>
 
   <!-- Oil gauge（危機シナリオ時のみ表示） -->
   <div class="gauge-section" id="scenarioGaugeSection" hidden>

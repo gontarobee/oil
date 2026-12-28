@@ -314,11 +314,11 @@ body {
   animation: fadeInUp 2.5s ease-out;
 }
 .countdown-label {
-  font-size: 1.6rem;
+  margin: 0 0 8px;
+  font-size: 1.35rem;
   font-weight: 700;
   color: #c0c8dd;
-  letter-spacing: 0.3em;
-  margin-bottom: 8px;
+  letter-spacing: 0.08em;
 }
 .countdown-label .highlight {
   color: var(--red);

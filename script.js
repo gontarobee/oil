@@ -126,70 +126,42 @@ function getReserveTrendSummary(windowDays = 14) {
 }
 
 function syncScenarioGaugeVisibility() {
+  const isCurrent = currentScenario === 'current';
+  document.documentElement.classList.toggle('show-crisis-countdown', !isCurrent);
+
   const gaugeSection = $('scenarioGaugeSection');
-  if (gaugeSection) gaugeSection.hidden = currentScenario === 'current';
-
-  const countdownSection = $('countdownSection');
-  if (countdownSection) countdownSection.hidden = currentScenario === 'current';
+  if (gaugeSection) gaugeSection.hidden = isCurrent;
 }
 
-function renderSupplyDashboard() {
-  const labelEl = $('countdownLabel');
+function prepareCrisisCountdownUi() {
   const displayEl = $('countdownDisplay');
-  const dashboardEl = $('supplyDashboard');
   const noteEl = $('countdownNote');
-  const trend = getReserveTrendSummary();
-
-  labelEl.innerHTML =
-    '公表ベースの<span class="highlight supply-highlight">供給見通し</span>';
-  displayEl.hidden = true;
-  dashboardEl.hidden = false;
-  syncScenarioGaugeVisibility();
-
-  const asOfNote = trend.latest
-    ? `（最新データ時点 ${formatMdJa(trend.latest.asOf)}）`
-    : '';
-  $('supplyTrend').textContent = `${trend.text}${asOfNote}`;
-
-  const fullStopDays = RESERVE_DAYS;
-  $('supplyCompare').innerHTML =
-    `参考：<button type="button" class="supply-compare-link" id="supplyCompareBtn">今日から完全輸入停止</button>なら、同じ${RESERVE_DAYS}日分で試算上 <strong>約${fullStopDays}日</strong> 持つ仮定`;
-
-  $('depletionDate').textContent =
-    '（枯渇日は算出しません）';
-  noteEl.innerHTML =
-    '※ 試算や予測ではなく、上のカードと同じ公表情報の見方です。枯渇の試算は「もしも」用のボタンを選んでください。';
-  $('countdownSection').className = 'countdown-section status-current';
-}
-
-function renderCrisisCountdown() {
-  const labelEl = $('countdownLabel');
-  const displayEl = $('countdownDisplay');
-  const dashboardEl = $('supplyDashboard');
-  const noteEl = $('countdownNote');
-
-  labelEl.innerHTML =
-    '選択した仮定での<span class="highlight warning-pulse">備蓄枯渇</span>まで';
-  displayEl.hidden = false;
-  dashboardEl.hidden = true;
-  noteEl.innerHTML = DEFAULT_COUNTDOWN_NOTE;
-  syncScenarioGaugeVisibility();
+  if (displayEl) displayEl.hidden = false;
+  if (noteEl) noteEl.innerHTML = DEFAULT_COUNTDOWN_NOTE;
+  $('countdownSection').className = 'countdown-section';
 }
 
 function updateCountdown() {
-  const { date, pct } = calcDepletion();
-  const now = new Date();
-
-  if (!date || !isFinite(date.getTime())) {
+  if (currentScenario === 'current') {
     countdownViewMode = 'supply';
     syncScenarioGaugeVisibility();
     return;
   }
 
+  const { date, pct } = calcDepletion();
+  const now = new Date();
+
+  if (!date || !isFinite(date.getTime())) {
+    syncScenarioGaugeVisibility();
+    return;
+  }
+
   if (countdownViewMode !== 'crisis') {
-    renderCrisisCountdown();
+    prepareCrisisCountdownUi();
     countdownViewMode = 'crisis';
   }
+
+  syncScenarioGaugeVisibility();
 
   const diff = date - now;
 
@@ -257,9 +229,9 @@ function updateResultText() {
       : '';
     el.innerHTML = `
       <div class="scenario-result-layout scenario-result-layout--supply">
-        <p class="supply-result-head">枯渇のカウントダウンはありません</p>
+        <p class="supply-result-head">このモードでは枯渇タイマーは表示しません</p>
         <p class="scenario-tagline">${escapeHtml(sc.explain)}</p>
-        <p class="scenario-result-empty">数字の一覧は<strong>上の「いま公表されている主な数字」</strong>のカードを見てください。ここでは試算はしません。</p>
+        <p class="scenario-result-empty">備蓄211日分・輸入実績・ガソリン補助などは、ページ上部の<strong>「いま公表されている主な数字」</strong>です。下に出てくる「〇〇日と 00:00:00」は<strong>別のボタン（輸入停止など）を選んだときだけ</strong>の試算です。</p>
         <p class="supply-result-trend">${escapeHtml(`${trend.text}${asOfNote}`)}</p>
         <p class="supply-result-compare">参考：<button type="button" class="supply-compare-link" id="supplyCompareBtnInline">今日から完全輸入停止</button>を選ぶと、同じ${RESERVE_DAYS}日分から枯渇までの試算を表示します。</p>
         <p class="scenario-result-footnote">11月の105.3%は確定した月次速報ですが、それ以降の入港・契約・情勢は日々変わります。将来の供給見通しを保証するものではありません。</p>
