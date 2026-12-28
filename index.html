@@ -85,21 +85,37 @@
   <div class="narration">
     <div class="era"><time datetime="2026-12-28">2026年12月28日</time>現在</div>
     <h1>日本の石油備蓄と輸入状況</h1>
-    <p>
-      11月の原油輸入実績は前年同月比105.3%。12月24日から燃料油補助の支給単価は<br>
-      <strong>17.2円/L</strong>に、資エネ庁の公表では<strong>基準価格の段階的引上げ</strong>が継続しています。<br>
-      現在の状況と、万一の仮想シナリオを分けて確認できます。
+    <p class="narration-lead">
+      資源エネルギー庁などの<strong>公表値</strong>をまとめた非公式サイトです。政府の予測・公式見解ではありません。
     </p>
   </div>
 
-  <!-- Current status -->
-  <section class="current-status" aria-labelledby="current-status-title">
-    <div class="status-heading">
-      <span class="status-badge">現在の状況</span>
-      <h2 id="current-status-title">実績・見通し・備蓄を分けて見る</h2>
+  <nav class="page-guide" aria-label="ページの見方">
+    <div class="page-guide-item page-guide-item--fact">
+      <span class="page-guide-step">1</span>
+      <div>
+        <strong>いま公表されている数字</strong>
+        <p>備蓄の速報・月次の輸入実績・ガソリン補助など（出典リンク付き）</p>
+      </div>
     </div>
+    <div class="page-guide-item page-guide-item--sim">
+      <span class="page-guide-step">2</span>
+      <div>
+        <strong>もしもの試算</strong>
+        <p>ボタンで仮定を選ぶと、<em>ページを開いた時点から</em>始まった場合の枯渇目安を比較</p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Current status -->
+  <section class="current-status" id="current-status" aria-labelledby="current-status-title">
+    <div class="status-heading">
+      <span class="status-badge">公表データ</span>
+      <h2 id="current-status-title">いま公表されている主な数字</h2>
+    </div>
+    <p class="status-intro">種類の異なるデータを並べています。公表日・データ時点はカードごとに異なります。</p>
     <div class="data-grid">
-      <div class="data-card">
+      <div class="data-card data-card--primary">
         <div class="card-kicker">備蓄速報・12月25日時点</div>
         <div class="card-value">211<span class="card-unit">日分</span></div>
         <div class="card-label">国家102・民間100・産油国共同9</div>
@@ -124,29 +140,35 @@
       「105.3%」は<a href="https://www.meti.go.jp/statistics/tyo/sekiyuso/result.html" target="_blank" rel="noopener noreferrer">経済産業省の11月石油統計速報</a>（12月28日公表）による実績。
       「17.2円/L」および「段階引上げ」は<a href="https://nenryo-teigakuhikisage.go.jp/" target="_blank" rel="noopener noreferrer">資エネ庁の緊急的激変緩和措置ページ</a>（12月24日以降の単価・11月の要請資料等）です。
     </p>
-    <div class="published-level" aria-label="掲載履歴の最高値に対する現在の公表備蓄日数">
-      <div class="gauge-title">公表備蓄日数の水準</div>
-      <div class="gauge-bar-wrapper">
-        <div class="gauge-bar published-level-bar" style="width:86.5%"></div>
-        <div class="gauge-percent">86.5%</div>
+    <details class="published-level">
+      <summary class="published-level-summary">備蓄日数の水準（このサイトの掲載履歴でいちばん多かった日比）</summary>
+      <div class="published-level-body" aria-label="掲載履歴の最高値に対する現在の公表備蓄日数">
+        <div class="gauge-bar-wrapper">
+          <div class="gauge-bar published-level-bar" style="width:86.5%"></div>
+          <div class="gauge-percent">86.5%</div>
+        </div>
+        <div class="gauge-labels">
+          <span>0日分</span>
+          <span>掲載履歴の最高 244日分（3月18日時点）</span>
+        </div>
+        <p class="published-level-note">いまの211日分を、本サイトが載せている日次速報の最大244日分と比べた割合です。タンクの満タン率ではありません。</p>
       </div>
-      <div class="gauge-labels">
-        <span>0日分</span>
-        <span>掲載履歴の最高値 244日分（3月18日時点）</span>
-      </div>
-      <p class="published-level-note">現在の211日分を、掲載している日次履歴の最高値244日分と比較した値です。物理的なタンク充填率ではなく、公表された「日分」同士の比較です。</p>
-    </div>
+    </details>
   </section>
 
+  <div class="section-boundary" role="presentation">
+    <span>ここから下は「もしも」の比較試算です（公表の延長線ではありません）</span>
+  </div>
+
   <!-- Scenarios -->
-  <div class="controls-section">
-    <div class="controls-title">仮定を選んで備蓄への影響を比較</div>
-    <p class="controls-lead">初期表示は現在の政府見通しです。ほかのボタンは、選択した状況が<strong>ページを開いた時点から始まる</strong>と仮定する比較試算です。</p>
+  <div class="controls-section" id="simulation-section">
+    <div class="controls-title">仮定を選んで比較する</div>
+    <p class="controls-lead">「現在の供給見通し」は公表データの表示のみ。ほかのボタンは<strong>今日からその仮定が始まった</strong>として、簡易モデルで枯渇までの時間を出します。</p>
 
     <div class="scenario-buttons">
       <button class="scenario-btn active" onclick="setScenario('current', this)">
         <span class="btn-title">現在の供給見通し</span>
-        <span class="btn-desc">11月の原油輸入は前年同月比105.3%。<br>公表データの供給状況を表示します。</span>
+        <span class="btn-desc">枯渇試算はしません。<br>上の公表カードと同じ情報の見方です。</span>
       </button>
       <button class="scenario-btn" onclick="setScenario('full', this)">
         <span class="btn-title">今日から完全輸入停止</span>
@@ -188,15 +210,8 @@
       </div>
     </div>
     <div class="supply-dashboard" id="supplyDashboard" hidden>
-      <div class="supply-dashboard-hero">
-        <span class="supply-status-badge">供給継続中</span>
-        <div class="supply-hero-value">
-          <span class="countdown-number days supply-days-num" id="supplyDaysNum">211</span>
-          <span class="supply-hero-unit">日分</span>
-        </div>
-        <p class="supply-hero-caption" id="supplyHeroCaption">公表備蓄（12月25日時点）</p>
-      </div>
-      <div class="supply-chip-row" id="supplyChipRow" aria-label="現在の供給指標"></div>
+      <p class="supply-panel-lead">公表どおり輸入が続く前提では、備蓄だけを削り続ける試算は置けません。<strong>枯渇のカウントダウンは出しません。</strong></p>
+      <p class="supply-panel-ref"><a href="#current-status">↑ 公表の数字は上のカード</a>を参照してください。</p>
       <p class="supply-trend" id="supplyTrend"></p>
       <p class="supply-compare" id="supplyCompare"></p>
     </div>
@@ -206,10 +221,10 @@
     </p>
   </div>
 
-  <!-- Oil gauge -->
-  <div class="gauge-section">
+  <!-- Oil gauge（危機シナリオ時のみ表示） -->
+  <div class="gauge-section" id="scenarioGaugeSection" hidden>
     <div class="gauge-container">
-      <div class="gauge-title">シナリオ残存率（試算開始時の211日分＝100%）</div>
+      <div class="gauge-title">この仮定での備蓄の残り（試算開始＝100%）</div>
       <div class="gauge-bar-wrapper">
         <div class="gauge-bar" id="gaugeBar" style="width:100%"></div>
         <div class="gauge-percent" id="gaugePercent">--%</div>
@@ -218,7 +233,7 @@
         <span>0日分</span>
         <span>試算開始 211日分（100%）</span>
       </div>
-      <p class="scenario-gauge-note">上の86.5%とは別の指標です。選択した仮定の開始時点を100%として、その後の試算上の減少だけを表示します。</p>
+      <p class="scenario-gauge-note">公表の「掲載履歴比」とは別の指標です。選んだ仮定が始まった瞬間の備蓄を100%とし、そこからどれだけ減ったかを示します。</p>
     </div>
   </div>
 

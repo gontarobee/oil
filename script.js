@@ -125,6 +125,12 @@ function getReserveTrendSummary(windowDays = 14) {
   };
 }
 
+function syncScenarioGaugeVisibility() {
+  const gaugeSection = $('scenarioGaugeSection');
+  if (!gaugeSection) return;
+  gaugeSection.hidden = currentScenario === 'current';
+}
+
 function renderSupplyDashboard() {
   const labelEl = $('countdownLabel');
   const displayEl = $('countdownDisplay');
@@ -133,19 +139,10 @@ function renderSupplyDashboard() {
   const trend = getReserveTrendSummary();
 
   labelEl.innerHTML =
-    '現在の<span class="highlight supply-highlight">供給見通し</span>（公表データ）';
+    '公表ベースの<span class="highlight supply-highlight">供給見通し</span>';
   displayEl.hidden = true;
   dashboardEl.hidden = false;
-
-  $('supplyDaysNum').textContent = String(RESERVE_DAYS);
-  $('supplyHeroCaption').textContent =
-    `公表備蓄（${CURRENT_SUPPLY.asOfLabel}時点）　国${CURRENT_SUPPLY.national}・民${CURRENT_SUPPLY.private}・産油${CURRENT_SUPPLY.joint}`;
-
-  $('supplyChipRow').innerHTML = `
-    <span class="supply-chip">原油輸入 <strong>${CURRENT_SUPPLY.importYoY}%</strong><span class="supply-chip-sub">${CURRENT_SUPPLY.importMonthLabel}・前年同月比</span></span>
-    <span class="supply-chip">燃料油補助 <strong>${CURRENT_SUPPLY.subsidyPerL}円/L</strong><span class="supply-chip-sub">${CURRENT_SUPPLY.subsidySince}</span></span>
-    <span class="supply-chip">公表水準 <strong>${CURRENT_SUPPLY.publishedLevelPct}%</strong><span class="supply-chip-sub">最高${CURRENT_SUPPLY.maxHistorical}日分比</span></span>
-  `;
+  syncScenarioGaugeVisibility();
 
   const asOfNote = trend.latest
     ? `（最新データ時点 ${formatMdJa(trend.latest.asOf)}）`
@@ -157,12 +154,9 @@ function renderSupplyDashboard() {
     `参考：<button type="button" class="supply-compare-link" id="supplyCompareBtn">今日から完全輸入停止</button>なら、同じ${RESERVE_DAYS}日分で試算上 <strong>約${fullStopDays}日</strong> 持つ仮定`;
 
   $('depletionDate').textContent =
-    '輸入が続く見通しのため、枯渇日は算出しません';
+    '（枯渇日は算出しません）';
   noteEl.innerHTML =
-    '※ 上記は公表速報・月次実績に基づく<strong>現在の供給状況</strong>です。危機シナリオの枯渇試算は上のボタンから選べます。';
-  $('gaugeBar').style.width = '100%';
-  $('gaugeBar').style.background = 'linear-gradient(90deg, #1a6b1a, #2ecc40)';
-  $('gaugePercent').textContent = '100%';
+    '※ 試算や予測ではなく、上のカードと同じ公表情報の見方です。枯渇の試算は「もしも」用のボタンを選んでください。';
   $('countdownSection').className = 'countdown-section status-current';
 }
 
@@ -177,6 +171,7 @@ function renderCrisisCountdown() {
   displayEl.hidden = false;
   dashboardEl.hidden = true;
   noteEl.innerHTML = DEFAULT_COUNTDOWN_NOTE;
+  syncScenarioGaugeVisibility();
 }
 
 function updateCountdown() {
@@ -314,6 +309,7 @@ function setScenario(type, btnEl) {
   const btn =
     btnEl || document.querySelector(`.scenario-btn[onclick*="'${type}'"]`);
   if (btn) btn.classList.add('active');
+  syncScenarioGaugeVisibility();
   updateCountdown();
   updateResultText();
 }
@@ -329,6 +325,7 @@ if (supplyDashboardEl) {
   });
 }
 
+syncScenarioGaugeVisibility();
 updateCountdown();
 updateResultText();
 setInterval(updateCountdown, 1000);

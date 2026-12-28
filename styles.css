@@ -102,14 +102,85 @@ body {
   color: #f4f7ff;
   letter-spacing: 0.08em;
 }
-.narration p {
-  font-size: 1.05rem;
-  line-height: 2;
+.narration-lead {
+  max-width: 36em;
+  margin: 0 auto;
+  font-size: 1.02rem;
+  line-height: 1.85;
   color: #b0b8cc;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.04em;
 }
-.narration p strong {
-  color: var(--green);
+.narration-lead strong {
+  color: #e8ecf5;
+}
+
+/* ── Page guide ── */
+.page-guide {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-bottom: 32px;
+  animation: fadeInUp 2.1s ease-out;
+}
+.page-guide-item {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(12, 16, 28, 0.65);
+  text-align: left;
+}
+.page-guide-item--fact {
+  border-color: rgba(93, 211, 158, 0.35);
+}
+.page-guide-item--sim {
+  border-color: rgba(255, 140, 0, 0.35);
+}
+.page-guide-step {
+  flex-shrink: 0;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-family: 'Orbitron', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #0a1020;
+  background: var(--green);
+}
+.page-guide-item--sim .page-guide-step {
+  background: var(--amber);
+}
+.page-guide-item strong {
+  display: block;
+  margin-bottom: 4px;
+  color: #eef2ff;
+  font-size: 0.95rem;
+}
+.page-guide-item p {
+  margin: 0;
+  color: #9aa3b8;
+  font-size: 0.82rem;
+  line-height: 1.65;
+}
+.page-guide-item em {
+  font-style: normal;
+  color: #c5cdd8;
+}
+
+.section-boundary {
+  margin: 8px 0 36px;
+  padding: 12px 16px;
+  text-align: center;
+  border-top: 1px dashed rgba(255, 140, 0, 0.45);
+  border-bottom: 1px dashed rgba(255, 140, 0, 0.45);
+  color: #d4a574;
+  font-size: 0.84rem;
+  letter-spacing: 0.06em;
+  line-height: 1.6;
 }
 
 /* ── Current status ── */
@@ -143,6 +214,13 @@ body {
   font-weight: 900;
   letter-spacing: 0.08em;
 }
+.status-intro {
+  margin: -8px 0 20px;
+  text-align: center;
+  color: #8f9bad;
+  font-size: 0.84rem;
+  line-height: 1.65;
+}
 .current-status .data-grid {
   margin-bottom: 18px;
   animation: none;
@@ -156,6 +234,18 @@ body {
 }
 .current-status .data-card--forecast {
   border-color: rgba(255, 184, 77, 0.5);
+}
+.current-status .data-card--primary {
+  border-color: rgba(93, 211, 158, 0.55);
+  background: rgba(12, 36, 28, 0.55);
+}
+.current-status .data-card--primary .card-value {
+  color: var(--green);
+  font-size: 2.6rem;
+  text-shadow: 0 0 18px rgba(93, 211, 158, 0.35);
+}
+.current-status .data-card--primary .card-unit {
+  color: var(--green);
 }
 .card-kicker {
   min-height: 2.6em;
@@ -186,12 +276,22 @@ body {
   color: #9bd5ff;
 }
 .published-level {
-  margin-top: 22px;
-  padding-top: 22px;
-  border-top: 1px solid rgba(93, 211, 158, 0.2);
+  margin-top: 20px;
 }
-.published-level .gauge-title {
-  color: var(--green);
+.published-level-summary {
+  cursor: pointer;
+  color: #9bd5b0;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  list-style: none;
+}
+.published-level-summary::-webkit-details-marker {
+  display: none;
+}
+.published-level-body {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(93, 211, 158, 0.2);
 }
 .published-level-bar {
   background: linear-gradient(90deg, #237653, var(--green));
@@ -306,7 +406,23 @@ body {
 .supply-dashboard {
   margin: 8px auto 0;
   max-width: 640px;
-  padding: 0 12px;
+  padding: 16px 18px;
+  border-radius: 12px;
+  border: 1px solid rgba(93, 211, 158, 0.25);
+  background: rgba(8, 22, 18, 0.45);
+}
+.supply-panel-lead {
+  margin: 0;
+  color: #c8d6e8;
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+.supply-panel-ref {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+}
+.supply-panel-ref a {
+  color: #9bd5ff;
 }
 .supply-dashboard-hero {
   position: relative;
@@ -532,7 +648,7 @@ body {
   text-align: center;
   font-size: 1.1rem;
   color: var(--gold);
-  letter-spacing: 0.2em;
+  letter-spacing: 0.08em;
   margin-bottom: 20px;
 }
 .controls-lead {
