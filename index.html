@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>日本の石油備蓄・輸入状況とシナリオ試算</title>
-<meta name="description" content="公表ベースの石油備蓄211日分（2026年12月28日速報・12月25日時点）と11月原油輸入105.3%などを整理。完全輸入停止などの仮定で枯渇日を比較する非公式ツール（政府公式ではありません）。">
+<meta name="description" content="公表ベースの石油備蓄211日分（12月28日速報）と11月輸入105.3%など。2027年1月の中東情勢関連の公式リンクと、輸入停止など仮定の枯渇試算（非公式）。">
 <link rel="canonical" href="https://gontarobee.github.io/oil/">
 <link rel="alternate" type="text/plain" href="https://gontarobee.github.io/oil/llms.txt" title="LLM向けサイト概要（llms.txt）">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
@@ -49,7 +49,7 @@
       "url": "https://gontarobee.github.io/oil/",
       "name": "日本の石油備蓄・輸入状況とシナリオ試算",
       "description": "公表の備蓄速報・月次輸入実績・燃料油補助を表示し、輸入停止など仮定下の枯渇日を線形試算で比較します。",
-      "dateModified": "2026-12-29",
+      "dateModified": "2027-01-02",
       "inLanguage": "ja",
       "isPartOf": { "@id": "https://gontarobee.github.io/oil/#website" },
       "about": {
@@ -88,12 +88,28 @@
 <div class="container">
   <!-- Narration -->
   <div class="narration">
-    <div class="era"><time datetime="2026-12-29">2026年12月29日</time>更新｜備蓄<strong>211日分</strong>（12月28日公表・12月25日時点）</div>
+    <div class="era"><time datetime="2027-01-02">2027年1月2日</time>更新｜備蓄<strong>211日分</strong>（12月28日公表・12月25日時点）</div>
     <h1>日本の石油備蓄と輸入状況</h1>
     <p class="narration-lead">
       資源エネルギー庁などの<strong>公表値</strong>をまとめた非公式サイトです。政府の予測・公式見解ではありません。
     </p>
   </div>
+
+  <aside class="middle-east-notice" id="middle-east-notice" aria-labelledby="middle-east-notice-title">
+    <p id="middle-east-notice-title" class="middle-east-notice-kicker">中東情勢・2027年1月2日</p>
+    <p class="middle-east-notice-metrics">
+      <span>公表備蓄 <strong>211</strong>日分</span>
+      <span>11月輸入 <strong>105.3</strong>%</span>
+      <span>補助 <strong>17.2</strong>円/L</span>
+    </p>
+    <p class="middle-east-notice-links">
+      <a href="#news-timeline">外務省の表明・注意喚起</a>
+      <span aria-hidden="true">／</span>
+      <a href="https://www.enecho.meti.go.jp/category/others/energysecurity/index.html" target="_blank" rel="noopener noreferrer">エネルギー対応（資エネ）</a>
+      <span aria-hidden="true">／</span>
+      <a href="#simulation-section">輸入途絶などの試算</a>
+    </p>
+  </aside>
 
   <nav class="page-guide" aria-label="ページの見方">
     <div class="page-guide-item page-guide-item--fact">
@@ -162,7 +178,7 @@
   </section>
 
   <div class="section-boundary" role="presentation">
-    <span>ここから下は「もしも」の比較試算です（公表の延長線ではありません）</span>
+    <span>ここから下は「もしも」の比較試算です（中東情勢の影響を仮定で比較。公表の延長線ではありません）</span>
   </div>
 
   <!-- Scenarios -->
@@ -265,7 +281,7 @@
   </section>
 
   <!-- Official / trusted sources timeline -->
-  <section class="news-timeline-section" aria-labelledby="news-timeline-title">
+  <section class="news-timeline-section" id="news-timeline" aria-labelledby="news-timeline-title">
     <h2 id="news-timeline-title" class="news-timeline-title">公式情報・参照リンク</h2>
     <p class="news-timeline-lead">
       <strong>毎営業日の速報PDFは「公表データ」</strong>で、報道記事ではありません。各リンクの下に<strong>短い要約</strong>を付けているので、目的に合えば先へ飛ばずに済むこともあります（確定の内容・数字は必ずリンク先・一次資料で確認）。出来事欄は公式発表を確認し、随時更新しています。関連する府省庁・デジタル庁・国会の入口も下にまとめています。
